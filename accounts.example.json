@@ -11,7 +11,7 @@
       "id": "account-b",
       "name": "account-b",
       "auth": "api_key",
-      "cookie": "REPLACE_WITH_32_CHAR_API_KEY",
+      "api_key": "REPLACE_WITH_32_CHAR_API_KEY",
       "enabled": true
     }
   ]
