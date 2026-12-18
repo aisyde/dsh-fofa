@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "FOFA 额度",
+    "description": "在右侧栏显示已配置 FOFA 账号的剩余额度：Web 额度用 Cookie 会话读取，API 额度用自动提取的 API Key 读取；查询和下载走官方 API。"
+  }
+}

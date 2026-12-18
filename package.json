@@ -1,0 +1,46 @@
+{
+  "name": "@local/dsh-fofa-quota",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FOFA in DSH: two account types (cookie session and API key), with quota, query and download through the FOFA web and official API endpoints.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "fofa",
+    "quota"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "accounts.example.json",
+    "signing_key.pem"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  }
+}

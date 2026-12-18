@@ -1,0 +1,7 @@
+accounts.json
+api-keys.json
+*.log
+node_modules/
+.DS_Store
+*.bak
+*.tmp

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "FOFA quota",
+    "description": "Shows the remaining quota of the configured FOFA accounts in the right sidebar: Web quota from the cookie session, API quota with the automatically extracted API key; queries and downloads use the official API."
+  }
+}

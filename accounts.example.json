@@ -1,0 +1,18 @@
+{
+  "accounts": [
+    {
+      "id": "account-a",
+      "name": "account-a",
+      "auth": "cookie",
+      "cookie": "REPLACE_WITH_YOUR_COOKIE",
+      "enabled": true
+    },
+    {
+      "id": "account-b",
+      "name": "account-b",
+      "auth": "api_key",
+      "cookie": "REPLACE_WITH_32_CHAR_API_KEY",
+      "enabled": true
+    }
+  ]
+}
