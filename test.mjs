@@ -45,7 +45,7 @@ let registered = null
 globalThis.window = {
   __ModuleLoader__: {
     load(mod) {
-      assert.equal(mod.id, '@local/dsh-fofa-quota', 'client module id')
+      assert.equal(mod.id, '@local/dsh-fofa', 'client module id')
       registered = mod
     },
   },
@@ -148,7 +148,7 @@ for (const declaration of [
   assert.ok(indexSource.includes(declaration), `index.js must export: ${declaration}`)
 }
 const indexModule = await import('./index.js')
-assert.equal(indexModule.QUOTA_PATH, '/api/local-fofa-quota/quota')
+assert.equal(indexModule.QUOTA_PATH, '/api/local-fofa/quota')
 assert.equal(typeof indexModule.apply, 'function')
 
 console.log('panel markers:', Object.fromEntries(

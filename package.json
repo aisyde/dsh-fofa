@@ -1,5 +1,5 @@
 {
-  "name": "@local/dsh-fofa-quota",
+  "name": "@local/dsh-fofa",
   "version": "1.0.0",
   "private": true,
   "description": "FOFA in DSH: two account types (cookie session and API key), with quota, query and download through the FOFA web and official API endpoints.",

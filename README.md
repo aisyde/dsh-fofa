@@ -24,17 +24,17 @@ cookie 账号**不提取、不使用、不保存 API Key**；api_key 账号不�
 左侧侧边栏（与「插件」「插件市场」「Purge」同级）新增 **FOFA** 面板：
 
 - 顶部：标题 + 两个超大数字 KPI（总下载额度、总查询额度，所有账号求和；查询用琥珀色强调），**两数字中间是「刷新」按钮**（唯一手动刷新入口）。
-- 登录：一行共享输入框（支持多行）+ Cookie/API 分段按钮。输入 32 位十六进制时自动切到 API；提交按钮在输入为空时仍可点，点击后给出内联提示（不预禁用）。**批量识别**：输入框每行一个凭据，自动识别 32 位 API Key 与 Cookie（原始串或 `requestHeaders` JSON），通过 `POST /api/local-fofa-quota/accounts` 的 `add-batch` 一次提交、逐条验证写入，返回成功/失败数及失败原因；Ctrl/Cmd+Enter 提交。同一账号再次添加是更新，不会重复。
+- 登录：一行共享输入框（支持多行）+ Cookie/API 分段按钮。输入 32 位十六进制时自动切到 API；提交按钮在输入为空时仍可点，点击后给出内联提示（不预禁用）。**批量识别**：输入框每行一个凭据，自动识别 32 位 API Key 与 Cookie（原始串或 `requestHeaders` JSON），通过 `POST /api/local-fofa/accounts` 的 `add-batch` 一次提交、逐条验证写入，返回成功/失败数及失败原因；Ctrl/Cmd+Enter 提交。同一账号再次添加是更新，不会重复。
 - 下面：左右两栏卡片——左侧 Cookie 登录账号（蓝点），右侧 API 登录账号（琥珀点），每栏带账号数。表格去掉全边框，只用细横线分隔，表头为「账号 | 有效性 | 下载额度 | 查询额度 | 操作」，每行只显示数字和有效性文字；**有效性列**显示「有效/无效」并带绿/红文字色，有效账号排在前面、无效排在后面（Host 与 Client 双排序）。移除按钮是 SVG 图标，带 aria-label。
 
 设计依据：`ui-ux-pro-max` 的 Exaggerated Minimalism + Data-Dense Dashboard（超大数字、单一强调色、紧凑栅格、语义色令牌）；图标全部为 inline SVG（无 emoji），支持 `focus-visible`、`prefers-reduced-motion`，并覆盖空/加载/错误态。
 
-面板数据来自 `GET /api/local-fofa-quota/quota`；增删账号走 `POST /api/local-fofa-quota/accounts`。
+面板数据来自 `GET /api/local-fofa/quota`；增删账号走 `POST /api/local-fofa/accounts`。
 
 ### 刷新机制（平时不查询）
 
 - **无轮询、无定时、无 TTL 过期**：Host 把一次采集结果缓存在内存里长期复用，客户端也没有定时器；面板挂载时读一次缓存。
-- **手动刷新**：点第一行中间的「刷新」→ `GET /api/local-fofa-quota/quota?force=1` → Host 强制重新采集并更新缓存。
+- **手动刷新**：点第一行中间的「刷新」→ `GET /api/local-fofa/quota?force=1` → Host 强制重新采集并更新缓存。
 - **下载前刷新**：`fofa_download` 工具执行前先 `sample(true)` 强制刷新缓存，确保网页导出的 `limit` 用当前额度。
 - **账号变更后**：增删账号使缓存失效，面板随后的一次强制刷新取到新账号列表。
 - 并发读取由 Host 的 `activeSample` 去重；`fofa_quota` 工具也读缓存。

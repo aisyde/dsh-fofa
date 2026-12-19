@@ -19,7 +19,7 @@
  * Official API (api_key accounts): info/my, search/all, search/next.
  *
  * Routes and tools
- *   GET /api/local-fofa-quota/quota    authenticated quota read for the sidebar panel
+ *   GET /api/local-fofa/quota    authenticated quota read for the sidebar panel
  *   fofa_quota / fofa_search / fofa_download
  */
 import { mkdir, open, readFile, rename, rm, writeFile } from 'node:fs/promises'
@@ -27,8 +27,8 @@ import { createPrivateKey, sign as rsaSign } from 'node:crypto'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const QUOTA_PATH = '/api/local-fofa-quota/quota'
-export const ACCOUNTS_PATH = '/api/local-fofa-quota/accounts'
+export const QUOTA_PATH = '/api/local-fofa/quota'
+export const ACCOUNTS_PATH = '/api/local-fofa/accounts'
 export const inject = ['connection', 'tools', 'workingDirectory']
 
 const APP_ID = '9e9fb94330d97833acfbc041ee1a76793f1bc691'
@@ -642,7 +642,7 @@ async function sample(force = false) {
   return activeSample
 }
 
-/** POST /api/local-fofa-quota/accounts — add or remove one login. */
+/** POST /api/local-fofa/accounts — add or remove one login. */
 async function serveAccounts(request) {
   let body
   try {
@@ -958,9 +958,9 @@ function registerTools(ctx) {
     },
   }
 
-  ctx.effect(() => ctx.tools.register(quotaTool), 'local-fofa-quota: fofa_quota tool')
-  ctx.effect(() => ctx.tools.register(searchTool), 'local-fofa-quota: fofa_search tool')
-  ctx.effect(() => ctx.tools.register(downloadTool), 'local-fofa-quota: fofa_download tool')
+  ctx.effect(() => ctx.tools.register(quotaTool), 'local-fofa: fofa_quota tool')
+  ctx.effect(() => ctx.tools.register(searchTool), 'local-fofa: fofa_search tool')
+  ctx.effect(() => ctx.tools.register(downloadTool), 'local-fofa: fofa_download tool')
 }
 
 /** Host half: the authenticated quota route and the FOFA agent tools. */
@@ -970,12 +970,12 @@ export function apply(ctx) {
     methods: ['GET'],
     requestBody: 'buffered',
     fetch: serveQuota,
-  }), 'local-fofa-quota: quota route')
+  }), 'local-fofa: quota route')
   ctx.effect(() => ctx.connection.fetch.register({
     path: ACCOUNTS_PATH,
     methods: ['POST'],
     requestBody: 'buffered',
     fetch: serveAccounts,
-  }), 'local-fofa-quota: accounts route')
+  }), 'local-fofa: accounts route')
   registerTools(ctx)
 }

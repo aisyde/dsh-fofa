@@ -1,4 +1,4 @@
 - insert:
-    - id: local-fofa-quota
-      name: '@local/dsh-fofa-quota'
+    - id: local-fofa
+      name: '@local/dsh-fofa'
       config: {}

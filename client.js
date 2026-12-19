@@ -1,14 +1,14 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-fofa-quota',
+  id: '@local/dsh-fofa',
   factory(require) {
     const React = require('react')
     const h = React.createElement
     const { useSyncExternalStore, useState, useCallback, useEffect } = React
 
-    const PANEL_ID = '@local/dsh-fofa-quota'
-    const NS = 'fofaQuota'
-    const QUOTA_URL = 'api/local-fofa-quota/quota'
-    const ACCOUNTS_URL = 'api/local-fofa-quota/accounts'
+    const PANEL_ID = '@local/dsh-fofa'
+    const NS = 'fofaPanel'
+    const QUOTA_URL = 'api/local-fofa/quota'
+    const ACCOUNTS_URL = 'api/local-fofa/accounts'
 
     const zh = {
       panel: 'FOFA',
@@ -475,13 +475,13 @@ window.__ModuleLoader__.load({
           h('path', { d: 'M7 14l3-3 2.5 2 4-5 2.5 2' }))
         }
 
-        ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'local-fofa-quota: dictionaries')
+        ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'local-fofa: dictionaries')
         ctx.effect(() => ctx.slots.inject('main', function* () {
           yield ctx.slots.register({ name: 'main', key: PANEL_ID, locale: NS }, PanelWithLocale)
-        }), 'local-fofa-quota: main panel')
+        }), 'local-fofa: main panel')
         ctx.effect(() => ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
           name: 'sidebar.panellist', id: PANEL_ID, order: 5, label: () => t('panel'), locale: NS,
-        }, PanelIcon)), 'local-fofa-quota: sidebar entry')
+        }, PanelIcon)), 'local-fofa: sidebar entry')
       },
     }
   },
