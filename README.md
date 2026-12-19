@@ -39,6 +39,10 @@ cookie 账号**不提取、不使用、不保存 API Key**；api_key 账号不�
 - **账号变更后**：增删账号使缓存失效，面板随后的一次强制刷新取到新账号列表。
 - 并发读取由 Host 的 `activeSample` 去重；`fofa_quota` 工具也读缓存。
 
+## 时间筛选（最近一周）
+
+`fofa_search` / `fofa_download` 的 `filter_type` 参数支持 `last_week`（最近一周）、`last_month`、`half_year`、`last_year`、`all`、`custom`。只对 cookie 账号（网页端点）有效；api_key 账号的官方 API 没有时间筛选参数（只有 `full`）。
+
 ## 文件
 
 - `index.js`：Host 插件，额度路由、账号增删路由、三个 Agent 工具。
